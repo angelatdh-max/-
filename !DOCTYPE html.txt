@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>隨機剪刀石頭布</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f0f2f5; padding-top: 50px; }
+        .container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
+        #result { font-size: 5rem; margin: 20px 0; min-height: 120px; }
+        button { font-size: 1.2rem; padding: 10px 25px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; transition: 0.3s; }
+        button:hover { background-color: #0056b3; }
+        #text-result { font-size: 1.5rem; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>猜拳遊戲</h1>
+        <div id="result">❔</div>
+        <div id="text-result">準備好了嗎？</div>
+        <br>
+        <button onclick="play()">出拳！</button>
+    </div>
+
+    <script>
+        function play() {
+            const choices = ['✌️', '✊', '🖐️'];
+            const names = ['剪刀', '石頭', '布'];
+            
+            // 隨機產生 0, 1, 2
+            const randomIndex = Math.floor(Math.random() * 3);
+            
+            // 顯示圖案與文字
+            document.getElementById('result').innerText = choices[randomIndex];
+            document.getElementById('text-result').innerText = "你出了：" + names[randomIndex];
+        }
+    </script>
+</body>
+</html>
